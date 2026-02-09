@@ -1,0 +1,5 @@
+---
+caldav_enabled: true
+caldav_url: ""
+caldav_username: ""
+caldav_password: ""

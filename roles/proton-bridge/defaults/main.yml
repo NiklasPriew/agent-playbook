@@ -1,0 +1,6 @@
+---
+proton_bridge_enabled: true
+proton_imap_host: "127.0.0.1"
+proton_imap_port: 1143
+proton_imap_username: ""
+proton_imap_password: ""

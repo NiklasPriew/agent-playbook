@@ -1,0 +1,91 @@
+{
+  "env": {
+    "BRAVE_API_KEY": "{{ openclaw_brave_api_key }}"
+  },
+  "auth": {
+    "profiles": {
+      "anthropic:default": {
+        "provider": "anthropic",
+        "mode": "token"
+      }
+    }
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "{{ openclaw_model }}"
+      },
+      "workspace": "/home/{{ deploy_user }}/.openclaw/workspace",
+      "userTimezone": "{{ openclaw_timezone }}",
+      "envelopeTimezone": "{{ openclaw_timezone }}",
+      "memorySearch": {
+        "enabled": true,
+        "sources": ["memory", "sessions"],
+        "provider": "local",
+        "sync": {
+          "onSessionStart": true,
+          "onSearch": true
+        }
+      },
+      "compaction": {
+        "mode": "safeguard"
+      },
+      "maxConcurrent": 4,
+      "subagents": {
+        "maxConcurrent": 8
+      }
+    }
+  },
+  "messages": {
+    "ackReactionScope": "group-mentions"
+  },
+  "commands": {
+    "native": "auto",
+    "nativeSkills": "auto"
+  },
+  "hooks": {
+    "enabled": true,
+    "path": "/hooks",
+    "token": "{{ openclaw_hooks_token }}",
+    "mappings": []
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "botToken": "{{ openclaw_telegram_bot_token }}",
+      "groups": {
+        "{{ openclaw_telegram_group_id }}": {
+          "requireMention": false
+        }
+      },
+      "groupPolicy": "allowlist",
+      "streamMode": "partial"
+    }
+  },
+  "gateway": {
+    "port": {{ openclaw_gateway_port }},
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "{{ openclaw_gateway_token }}"
+    },
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    }
+  },
+  "plugins": {
+    "entries": {
+      "telegram": {
+        "enabled": true
+      }
+    }
+  }
+}

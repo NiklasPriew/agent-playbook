@@ -1,0 +1,2 @@
+[agents]
+agent ansible_host=YOUR_IP ansible_user=nik

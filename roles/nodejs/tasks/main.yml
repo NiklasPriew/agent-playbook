@@ -1,0 +1,19 @@
+---
+- name: Install n (Node version manager)
+  shell: curl -fsSL https://raw.githubusercontent.com/tj/n/master/bin/n | bash -s -- lts
+  args:
+    creates: /usr/local/bin/n
+  environment:
+    N_PREFIX: /usr/local
+
+- name: Install Node.js {{ nodejs_version }}
+  command: "n {{ nodejs_version }}"
+  register: n_install
+  changed_when: "'installed' in n_install.stdout"
+
+- name: Install global npm packages
+  npm:
+    name: "{{ item }}"
+    global: yes
+    state: present
+  loop: "{{ npm_global_packages }}"

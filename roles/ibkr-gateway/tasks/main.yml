@@ -1,0 +1,48 @@
+---
+- name: Create IBKR docker directory
+  file:
+    path: "/home/{{ deploy_user }}/.openclaw/workspace/broker/ib-docker"
+    state: directory
+    owner: "{{ deploy_user }}"
+    group: "{{ deploy_user }}"
+    recurse: yes
+
+- name: Note about IBKR setup
+  debug:
+    msg: >
+      IBKR Docker setup requires the ib-docker files (Dockerfile, conf.yaml, etc.)
+      to be placed in ~/.openclaw/workspace/broker/ib-docker/.
+      These are typically from the IBKR REST API Docker image.
+      After placing files, build with: docker build -t ibkr-rest-api .
+      Then run: docker run -d --name ibkr -p 5055:5055 -p 5056:5056 ibkr-rest-api
+
+- name: Template ib-keepalive service
+  copy:
+    content: |
+      [Unit]
+      Description=IB Gateway Session Keepalive
+      After=network.target
+
+      [Service]
+      Type=simple
+      WorkingDirectory=/home/{{ deploy_user }}/.openclaw/workspace/broker
+      ExecStart=/home/{{ deploy_user }}/.openclaw/workspace/broker/.venv/bin/python ib_keepalive.py
+      Restart=always
+      RestartSec=30
+
+      [Install]
+      WantedBy=default.target
+    dest: "/home/{{ deploy_user }}/.config/systemd/user/ib-keepalive.service"
+    owner: "{{ deploy_user }}"
+    group: "{{ deploy_user }}"
+  when: ibkr_enabled
+
+- name: Enable ib-keepalive service
+  become: true
+  become_user: "{{ deploy_user }}"
+  systemd:
+    name: ib-keepalive.service
+    enabled: yes
+    scope: user
+    daemon_reload: yes
+  when: ibkr_enabled

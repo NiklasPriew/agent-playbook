@@ -1,0 +1,32 @@
+---
+- name: Add Tailscale apt key
+  shell: curl -fsSL https://pkgs.tailscale.com/stable/ubuntu/noble.noarmor.gpg | tee /usr/share/keyrings/tailscale-archive-keyring.gpg > /dev/null
+  args:
+    creates: /usr/share/keyrings/tailscale-archive-keyring.gpg
+
+- name: Add Tailscale apt repository
+  copy:
+    content: "deb [signed-by=/usr/share/keyrings/tailscale-archive-keyring.gpg] https://pkgs.tailscale.com/stable/ubuntu noble main\n"
+    dest: /etc/apt/sources.list.d/tailscale.list
+
+- name: Install Tailscale
+  apt:
+    name: tailscale
+    state: present
+    update_cache: yes
+
+- name: Enable tailscaled service
+  systemd:
+    name: tailscaled
+    enabled: yes
+    state: started
+
+- name: Authenticate Tailscale
+  command: "tailscale up --authkey={{ tailscale_auth_key }}"
+  when: tailscale_auth_key != ""
+  register: ts_up
+  changed_when: "'Success' in ts_up.stdout or ts_up.rc == 0"
+
+- name: Configure Tailscale Funnel
+  command: "tailscale funnel --bg {{ tailscale_funnel_target }}"
+  when: tailscale_auth_key != ""

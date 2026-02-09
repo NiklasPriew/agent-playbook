@@ -1,0 +1,5 @@
+---
+ibkr_enabled: true
+ibkr_port: 5055
+ibkr_username: ""
+ibkr_password: ""

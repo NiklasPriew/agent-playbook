@@ -1,0 +1,17 @@
+---
+- name: Configure Agent VM
+  hosts: agents
+  become: true
+  vars:
+    deploy_user: "{{ ansible_user | default('nik') }}"
+  roles:
+    - { role: base, tags: ['base'] }
+    - { role: ufw, tags: ['ufw'] }
+    - { role: nodejs, tags: ['nodejs'] }
+    - { role: docker, tags: ['docker'] }
+    - { role: tailscale, tags: ['tailscale'] }
+    - { role: proton-bridge, tags: ['proton-bridge'] }
+    - { role: openclaw, tags: ['openclaw'] }
+    - { role: caldav, tags: ['caldav'] }
+    - { role: broker, tags: ['broker'] }
+    - { role: ibkr-gateway, tags: ['ibkr-gateway'] }

@@ -1,0 +1,21 @@
+---
+- name: Create broker directory
+  file:
+    path: "/home/{{ deploy_user }}/.openclaw/workspace/broker"
+    state: directory
+    owner: "{{ deploy_user }}"
+    group: "{{ deploy_user }}"
+
+- name: Create broker venv
+  become: true
+  become_user: "{{ deploy_user }}"
+  command: "python3 -m venv /home/{{ deploy_user }}/.openclaw/workspace/broker/.venv"
+  args:
+    creates: "/home/{{ deploy_user }}/.openclaw/workspace/broker/.venv/bin/python"
+
+- name: Note about broker scripts
+  debug:
+    msg: >
+      Broker Python scripts (ib_auth.py, ib_keepalive.py, ib_web.py, executor.py)
+      should be placed in ~/.openclaw/workspace/broker/ manually or via a private repo.
+      These contain trading logic and are not included in this playbook.

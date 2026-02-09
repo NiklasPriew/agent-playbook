@@ -1,0 +1,4 @@
+---
+nodejs_version: "24"
+npm_global_packages:
+  - corepack

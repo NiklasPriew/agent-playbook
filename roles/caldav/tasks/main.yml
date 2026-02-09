@@ -1,0 +1,39 @@
+---
+- name: Create CalDAV config directory
+  file:
+    path: "/home/{{ deploy_user }}/.config/openclaw"
+    state: directory
+    owner: "{{ deploy_user }}"
+    group: "{{ deploy_user }}"
+
+- name: Create CalDAV venv
+  become: true
+  become_user: "{{ deploy_user }}"
+  command: "python3 -m venv /home/{{ deploy_user }}/.config/openclaw/caldav-venv"
+  args:
+    creates: "/home/{{ deploy_user }}/.config/openclaw/caldav-venv/bin/python"
+
+- name: Install caldav package in venv
+  become: true
+  become_user: "{{ deploy_user }}"
+  pip:
+    name: caldav
+    virtualenv: "/home/{{ deploy_user }}/.config/openclaw/caldav-venv"
+
+- name: Template CalDAV credentials
+  template:
+    src: apple-caldav.json.j2
+    dest: "/home/{{ deploy_user }}/.config/openclaw/apple-caldav.json"
+    owner: "{{ deploy_user }}"
+    group: "{{ deploy_user }}"
+    mode: "0600"
+  when: caldav_username != ""
+
+- name: Copy CalDAV helper script
+  copy:
+    src: caldav-helper.py
+    dest: "/home/{{ deploy_user }}/.config/openclaw/caldav-helper.py"
+    owner: "{{ deploy_user }}"
+    group: "{{ deploy_user }}"
+    mode: "0755"
+  when: false  # Set to true and provide caldav-helper.py in files/

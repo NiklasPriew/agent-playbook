@@ -1,0 +1,64 @@
+---
+# ============================================================
+# Agent VM Configuration - Copy to agent.yml and fill in values
+# ============================================================
+
+# --- Base ---
+deploy_user: nik
+ssh_authorized_keys:
+  - "ssh-rsa AAAA... user@host"
+passwordless_sudo: true
+
+# --- Node.js ---
+nodejs_version: "24"
+npm_global_packages:
+  - openclaw
+  - corepack
+  - n
+
+# --- OpenClaw ---
+openclaw_version: "latest"
+openclaw_gateway_port: 18789
+openclaw_gateway_token: "CHANGE_ME"
+openclaw_anthropic_api_key: "CHANGE_ME"
+openclaw_brave_api_key: "CHANGE_ME"
+openclaw_telegram_bot_token: "CHANGE_ME"
+openclaw_telegram_group_id: "-1003718538400"
+openclaw_hooks_token: "CHANGE_ME"
+openclaw_model: "anthropic/claude-opus-4-6"
+openclaw_timezone: "Europe/Amsterdam"
+
+# --- Proton Bridge ---
+proton_bridge_enabled: true
+# Bridge requires interactive login after install
+
+# --- Proton IMAP (created after bridge login) ---
+proton_imap_host: "127.0.0.1"
+proton_imap_port: 1143
+proton_imap_username: "CHANGE_ME"
+proton_imap_password: "CHANGE_ME"
+
+# --- Tailscale ---
+tailscale_auth_key: "CHANGE_ME"
+tailscale_funnel_port: 443
+tailscale_funnel_target: "http://127.0.0.1:18789"
+
+# --- Docker ---
+docker_enabled: true
+
+# --- IBKR Gateway ---
+ibkr_enabled: true
+ibkr_port: 5055
+ibkr_username: "CHANGE_ME"
+ibkr_password: "CHANGE_ME"
+
+# --- CalDAV ---
+caldav_enabled: true
+caldav_url: "CHANGE_ME"
+caldav_username: "CHANGE_ME"
+caldav_password: "CHANGE_ME"
+
+# --- UFW ---
+ufw_enabled: false
+ufw_rules: []
+#  - { rule: allow, port: 22, proto: tcp }
